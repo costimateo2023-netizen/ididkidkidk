@@ -1,0 +1,63 @@
+/* main.css - ClearVision style base (Nachtblau) */
+
+:root {
+  --cv-main: #2780e6;
+  --cv-hover: #1e63b3;
+  --cv-bg-img: url("https://clearvision.github.io/images/sapphire.jpg");
+  --cv-shading: rgba(6, 14, 34, 0.55);
+  --cv-sidebar-bg: rgba(6, 14, 34, 0.72);
+  --cv-chat-bg: rgba(5, 10, 24, 0.45);
+}
+
+/* Imaginea de fundal pe toată fereastra */
+[class*="appMount_"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--cv-bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Strat de umbrire pentru lizibilitate */
+[class*="appMount_"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--cv-shading);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Fundaluri transparente pentru containere */
+[class*="bg_"],
+[class*="app_"],
+[class*="layers_"],
+[class*="layer_"],
+[class*="container_"],
+[class*="chat_"],
+[class*="chatContent_"],
+[class*="content_"] {
+  background-color: transparent !important;
+}
+
+/* Bare laterale și chat */
+[class*="sidebar_"],
+[class*="members_"],
+[class*="guilds_"] {
+  background-color: var(--cv-sidebar-bg) !important;
+}
+
+[class*="messagesWrapper_"] {
+  background-color: var(--cv-chat-bg) !important;
+}
+
+/* Canal / element selectat */
+[class*="modeSelected_"] [class*="link_"],
+[class*="interactiveSelected_"] {
+  background-color: color-mix(in srgb, var(--cv-main) 35%, transparent) !important;
+  color: #ffffff !important;
+}
